@@ -1,0 +1,88 @@
+﻿@model SuggestAFeaturesApp.Models.UserSession
+@{
+    ViewBag.Title = "EditUserProfile";
+    Layout = "~/Views/Shared/_CommonHeader.cshtml";
+}
+<link rel="stylesheet" href="~/Plugins/CSS/index.css" />
+
+<div class="middle-content fixed-middle-content widthFull edit-profile-container">
+    <div class="card-block mar-bottom mainFormdiv">
+        <h2 class="text-center">Update Profile</h2>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="avatar-upload">
+                    <div class="avatar-edit">
+                        <input type='file' id="imageUpload" accept=".png, .jpg, .jpeg" />
+                        <label for="imageUpload"></label>
+                    </div>
+                    <div class="avatar-preview">
+                        <div id="profileBox" class="profile-container">
+                            <img id="imageprofile"
+                                 src="@(
+                                    Model.ImageData != null && Model.ImageExtension != null
+                                        ? $"data:image/{Model.ImageExtension};base64,{Convert.ToBase64String(Model.ImageData)}"
+                                        : ""
+                                 )"
+                                 style="display:@(Model.ImageData != null ? "block" : "none");" />
+                            <div id="profileFirstLetter" class="profile-letter"
+                                 style="display:@(Model.ImageData == null ? "flex" : "none");">
+                                @(!string.IsNullOrEmpty(Model.FirstName) ? Model.FirstName.Substring(0,1).ToUpper() : "")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <input type="hidden" id="userId" value="@Model.UserId" />
+            </div>
+
+            <div class="col-md-12">
+                <div class="form-group update">
+                    <input type="text" class="form-control" value="@Model.FirstName"
+                           placeholder="First Name" id="txtfirstName">
+                    <span id="firstmsgedit" class="colorRed"></span>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="form-group update">
+                    <input type="text" class="form-control" value="@Model.LastName"
+                           placeholder="Last Name" id="txtlastName">
+                    <span id="lastmsgedit" class="colorRed"></span>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="form-group update">
+                    <input type="text" class="form-control" value="@Model.Bio"
+                           placeholder="Bio" id="txtbio">
+                    <span id="biomsg" class="colorRed"></span>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="form-group update">
+                    <input type="text" class="form-control" value="@Model.UserLocation"
+                           placeholder="Location" id="txtuserlocation">
+                    <span id="userlocationmsg" class="colorRed"></span>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="form-group update">
+                    <input type="email" class="form-control"
+                           placeholder="Email" id="email" value="@Model.EmailId" disabled>
+                    <span id="emailmsg" class="colorRed"></span>
+                </div>
+            </div>
+
+            <div class="col-md-12 text-center">
+                <button type="submit" class="btn btn-primary btn-lg" id="UpdateBtn">Update</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Plugins/JS/EditUserProfile.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/Notification.js"></script>

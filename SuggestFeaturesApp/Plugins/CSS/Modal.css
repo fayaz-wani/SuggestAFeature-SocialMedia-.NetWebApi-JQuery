@@ -1,0 +1,229 @@
+﻿body {
+}
+body {
+    background-color: powderblue;
+}
+
+.bg-dark {
+    background: #27b2a6 !important;
+}
+
+.my-redius {
+    border-radius: 1rem;
+}
+
+/*modal css*/
+.colorRed {
+    color: red;
+    font-size: 15px;
+}
+
+
+.modal {
+    overflow-y: auto;
+}
+
+
+
+.loaderdiv {
+    position: fixed;
+    left: 0;
+    right: 0;
+    margin: auto;
+    top: 0;
+    z-index: 200000;
+    background: lightgrey;
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+    display: none;
+}
+
+
+
+    .loaderdiv img {
+        top: 35%;
+        position: absolute;
+        left: 0%;
+        right: 0%;
+        margin: auto;
+        max-width: 70%;
+    }
+
+@media only screen and (max-width: 576px) {
+    .padding-device {
+        padding: 1rem !important
+    }
+
+    .card-body.p-5 {
+        padding: 1rem !important;
+    }
+}
+/* Rounded corners for the modal */
+.modal-content {
+    border-radius: 18px !important;
+    overflow: hidden; /* ensures header/footer follow same rounding */
+}
+
+/* Rounded modal header */
+.modal-header {
+    border-top-left-radius: 18px !important;
+    border-top-right-radius: 18px !important;
+}
+
+/* Rounded modal footer */
+.modal-footer {
+    border-bottom-left-radius: 18px !important;
+    border-bottom-right-radius: 18px !important;
+}
+
+
+/* Bigger width */
+.edit-post-modal-dialog {
+    width: 85% !important;
+    max-width: 1100px !important;
+    margin: 60px auto !important;
+}
+
+    /* Fix modal height */
+    .edit-post-modal-dialog .modal-content {
+        height: 85vh !important;
+        border-radius: 10px;
+    }
+
+/* Lock header */
+#updatePostModal .modal-header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Lock footer */
+#updatePostModal .modal-footer {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    z-index: 10;
+    border-top: 1px solid #ddd;
+}
+
+/* Only body scrolls */
+#updatePostModal .modal-body {
+    max-height: calc(85vh - 120px) !important;
+    overflow-y: auto !important;
+    padding: 20px;
+}
+
+/* Summernote height control */
+#updatePostModal .summernote-editor,
+#updatePostModal textarea {
+    max-height: 180px !important;
+    overflow-y: auto !important;
+}
+
+/* Image preview polish */
+#editImagePreview {
+    display: block;
+    max-width: 160px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+/* ===============================
+   BOOTSTRAP 3 – EDIT POST MODAL
+================================ */
+
+/* Bigger width */
+/* ===============================
+   BOOTSTRAP 3 – EDIT POST MODAL
+================================ */
+
+/* Bigger width */
+.edit-post-modal-dialog {
+    width: 85% !important;
+    max-width: 1100px !important;
+    margin: 60px auto !important;
+}
+
+    /* Fix modal height */
+    .edit-post-modal-dialog .modal-content {
+        height: 85vh !important;
+        border-radius: 10px;
+    }
+
+/* Lock header */
+#updatePostModal .modal-header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Lock footer */
+#updatePostModal .modal-footer {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    z-index: 10;
+    border-top: 1px solid #ddd;
+}
+
+/* Only body scrolls */
+#updatePostModal .modal-body {
+    max-height: calc(85vh - 120px) !important;
+    overflow-y: auto !important;
+    padding: 20px;
+}
+
+/* Summernote height control */
+#updatePostModal .summernote-editor,
+#updatePostModal textarea {
+    max-height: 180px !important;
+    overflow-y: auto !important;
+}
+
+/* Image preview polish */
+#editImagePreview {
+    display: block;
+    max-width: 160px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.modal.fixposition {
+    z-index: 9999 !important;
+  /* Push modal below fixed header */
+}
+
+.modal-backdrop {
+    z-index: 1040 !important;
+}
+
+.modalforgetpasswordfix {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.btn-cancel-custom {
+    border-color: #ccc;
+    background: #6c7182;
+    color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 8px 38px;
+}
+
+    /* Keep SAME style on hover, focus, active */
+    .btn-cancel-custom:hover,
+    .btn-cancel-custom:focus,
+    .btn-cancel-custom:active {
+        background: #6c7182;
+        color: #fff;
+        border-color: #e5e7eb;
+        box-shadow: none;
+        outline: none;
+    }

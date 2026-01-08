@@ -1,0 +1,189 @@
+﻿/* =========================
+   BASE LAYOUT (KEEP AS IS)
+========================= */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main content must grow */
+.main-container {
+    flex: 1 0 auto;
+    position: relative;
+    padding-bottom: 60px;
+    min-height: calc(100vh - 120px);
+}
+
+/* =========================
+   BIG FOOTER (SOFT BLUEISH)
+========================= */
+.big-footer {
+    background: linear-gradient( 180deg, #f8fafc 0%, #f1f5f9 60%, #eaf0f8 100% );
+    color: #334155;
+    padding: 64px 0 56px;
+    margin-top: 80px;
+    border-top: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+/* Footer container */
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+
+/* Headings */
+.footer-column h4 {
+    color: #0f172a;
+    font-size: 16px;
+    margin-bottom: 18px;
+    position: relative;
+}
+
+    .footer-column h4::after {
+        content: "";
+        width: 32px;
+        height: 3px;
+        background: #2563eb; /* blue accent */
+        display: block;
+        margin-top: 6px;
+        border-radius: 2px;
+    }
+
+/* Links */
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-column ul li {
+        margin-bottom: 10px;
+    }
+
+        .footer-column ul li a {
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+            .footer-column ul li a:hover {
+                color: #2563eb;
+            }
+
+/* Brand */
+.footer-logo {
+    height: 100px;
+    margin-bottom: 16px;
+}
+
+.brand p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+.newsletter-box {
+    display: flex;
+    margin-top: 12px;
+}
+
+    .newsletter-box input {
+        flex: 1;
+        height: 42px;
+        padding: 10px 12px;
+        border-radius: 6px 0 0 6px;
+        border: 1px solid #cbd5e1;
+        outline: none;
+    }
+
+    .newsletter-box button {
+        height: 42px;
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 0 18px;
+        border-radius: 0 6px 6px 0;
+        cursor: pointer;
+    }
+
+        .newsletter-box button:hover {
+            background: #1d4ed8;
+        }
+
+/* =========================
+   SOCIAL ICONS (BRAND COLORS)
+========================= */
+.social-icons {
+    margin-top: 18px;
+}
+
+    .social-icons a {
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 20px;
+        margin-right: 12px;
+        background: #e2e8f0;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+        /* Brand colors */
+        .social-icons a.twitter {
+            color: #1DA1F2;
+        }
+
+        .social-icons a.linkedin {
+            color: #0A66C2;
+        }
+
+        .social-icons a.github {
+            color: #0f172a;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-2px);
+            background: #cbd5e1;
+        }
+
+/* =========================
+   SMALL COPYRIGHT FOOTER
+========================= */
+.app-footer {
+    flex-shrink: 0;
+    background-color: #eef2f7;
+    padding: 14px 0;
+    font-size: 13px;
+    border-top: 1px solid #d6dbe3;
+    text-align: center;
+    color: #475569;
+}
+
+/* =========================
+   MOBILE FIXES
+========================= */
+@media (max-width: 576px) {
+    .fixed-middle-content,
+    .fixed-middle-content-post {
+        position: relative !important;
+        top: 0 !important;
+        bottom: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}

@@ -1,0 +1,88 @@
+﻿
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote-lite.css">
+    <link rel="stylesheet" href="~/Plugins/Assets/CSS/bootstrap.min.css" />
+    @*<link rel="stylesheet" href="~/Plugins/Assets/CSS/summernote-lite.css" />*@
+    @*<link rel="stylesheet" href="~/Plugins/Assets/CSS/font-awesome.min.css" />*@
+    <link rel="stylesheet" href="~/Plugins/Assets/CSS/bootstrap-tagsinput.css" />
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/bootstrap.tagsinput/0.8.0/bootstrap-tagsinput.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote-lite.css" />
+    <link rel="stylesheet" href="~/Plugins/CSS/Modal.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.2/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="~/Plugins/Assets/JS/bootstrap-tagsinput.js" />
+    <link rel="stylesheet" href="~/Plugins/CSS/index.css" />
+    <link rel="icon" type="image/x-icon" href="~/images/favicon.ico">
+</head>
+<body>
+    @{ Html.RenderPartial("_PartialHeader");}
+    @RenderBody()
+    @{ Html.RenderPartial("_PartialRightSideMenu");}
+
+    <div class="modal fade" id="myModalCommon" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="z-index:10001;top:35%;left:50%;Position:fixed;transform: translate(-50%, -50%);width:100%">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content layoutmodal">
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Message</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <span id="myFieldComman" class="colorRed"></span>
+                    <span id="myFieldComman1" class="ColorGreen"></span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="myModalCommonToken" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="z-index:10001;top:35%;left:50%;Position:fixed;transform: translate(-50%, -50%);width:100%">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content layoutmodal">
+                <div class="modal-header btn-primary">
+                    <h5 class="modal-title" id="exampleModalLongTitleToken">Message</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <span id="myFieldCommanToken" class="colorRed"></span>
+                    <span id="myFieldComman1Token" class="ColorGreen"></span>
+                </div>
+                <div class="modal-footer">
+                    <a href="/Home/Login" class="btn btn-default" id="TokenExpire" data-dismiss="modal">OK</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="z-index:10001;top:35%;left:50%;Position:fixed;transform: translate(-50%, -50%);width:100%">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <!-- Modal content-->
+            <div class="modal-content layoutmodal">
+                <div class="modal-header btn-primary">
+                    <h4 class="modal-title">Are you sure?</h4>
+                </div>
+                <div class="modal-body">
+                    <p>Do you really want to delete this post? This process cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="javascript:" class="btn btn-default" id="DeletePost" style="border-color:black;">Yes</a>
+                    <a class="btn btn-default" id="ContinueFP1" data-dismiss="modal" aria-hidden="true" style="border-color:black;">No</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

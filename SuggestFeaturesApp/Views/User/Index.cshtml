@@ -1,0 +1,164 @@
+﻿@*@model SuggestAFeatures.Models.PostDetails>*@
+@*@model List<SuggestAFeatures.Models.PostDetails>*@
+@*@model IEnumerable<SuggestAFeatures.Models.PostDetails>*@
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<link rel="stylesheet" href="~/Plugins/CSS/index.css" />
+<link rel="stylesheet" href="~/Plugins/Assets/CSS/bootstrap-tagsinput.css" />
+<link rel="stylesheet" href="~/Plugins/Assets/CSS/summernote-lite.css" />
+@*<link rel="stylesheet" href="~/Plugins/CSS/summernote-lite.css" />*@
+@if ((((SuggestAFeaturesApp.Models.UserSession)System.Web.HttpContext.Current.Session["UserSession"])) != null)
+{
+    <script>
+    var session = '';
+        session='@(((SuggestAFeaturesApp.Models.UserSession)System.Web.HttpContext.Current.Session["UserSession"]).UserId)';
+    </script>
+}
+else
+{
+    <script>
+        var session = '';
+    </script>
+}
+<script>
+    function ClearInputFields() {
+        $('#title').val('');
+        $('#imageUpload').val('');
+        $('#PostContent').val('');
+        $('.note-editable').html('');
+        $('#textarea').val('');
+        $('#titlemsg').hide('');
+        $('#imagemsg').hide('');
+        $('#postcontentmsg').hide('');
+
+    }
+</script>
+
+
+
+
+<div class="middle-content fixed-middle-content" id="scroll">
+
+
+
+
+
+
+
+
+    <p class="form-control mobile-space" id="">Total Post: <span id="totalposts"></span></p>
+    <div class="card-block mar-bottom">
+
+        @if ((((SuggestAFeaturesApp.Models.UserSession)System.Web.HttpContext.Current.Session["UserSession"])) != null)
+        {
+            <form>
+                <div class="form-row">
+
+                    <div class="readmore">
+                        <div class="form-group col-md-12 col-xs-12">
+
+                            <button class="form-control showLink" id="example-show" onclick="showHide('example');return false;"><i class="fa-solid fa-plus"></i>Create New Post</button>
+                        </div>
+                        <div id="example" class="more">
+
+                            <div class="form-group col-md-12 col-xs-12">
+                                <label class="form-label"> Title* </label>
+                                <input type="text" class="form-control" id="title" placeholder="Title"><span id="titlemsg" class="colorRed"></span>
+                            </div>
+                            <div class=" disk-images form-group col-md-12 col-xs-12">
+                                <label class="form-label">Image Path</label>
+                                <input type="file" id="imageUpload" onchange="loadFile(event)" />
+                                <img id="imagePrevieww" src="#" alt="Image Preview" style="max-width:200px; margin-top:10px; display:none;" />
+                                <span id="imagemsg" class="colorRed"></span>
+                            </div>
+                            <div class="form-group col-md-12 col-xs-12">
+                                <label class="form-label">Category*</label>
+                                <select id="categoryDropdown" class="form-control">
+                                    <option value="" data-category="">--Select Category--</option>
+                                    <option value="Gaming" data-category="Gaming">Gaming</option>
+                                    <option value="Travel" data-category="Travel">Travel</option>
+                                    <option value="Shopping" data-category="Shopping">Shopping</option>
+                                    <option value="AudioStreaming" data-category="AudioStreaming">Audio Streaming</option>
+                                    <option value="Finance" data-category="Finance">Finance</option>
+                                    <option value="VideoStreaming" data-category="VideoStreaming">Video Streaming</option>
+                                    <option value="SocialMedia" data-category="SocialMedia">Social Media</option>
+                                    <option value="Banking" data-category="Banking">Banking</option>
+                                </select>
+                                <span id="categorymsg" class="colorRed"></span>
+                            </div>
+
+
+
+
+
+                            <div class="form-group col-md-12 col-xs-12">
+                                <label class="form-label"> Description* </label>
+                                <textarea id="PostContent" placeholder="#Description" class="form-control1"></textarea><span id="postcontentmsg" class="colorRed"></span>
+                            </div>
+                            <div class="form-group col-md-12 col-xs-12 newstyle">
+                                <label class="form-label">Mention Someone</label>
+                                <textarea id="textarea" placeholder="#Mention" class="form-control1"></textarea>
+                            </div>
+                            <div class="form-group col-md-9 col-xs-9">
+                                <input type="button" class="btn btn-md btn-primary" onclick="" id="post" value="Post" />
+                                <input type="button" class="btn btn-md btn-danger" id="example-hide" onclick="ClearInputFields();showHide('example');return false;" value="Cancel" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+
+    <div class="tab-content">
+        <div id="home" class="tab-pane fade in active">
+            <div id="loader" style="display:none; text-align:center; margin:20px;">
+                <div class="loader"></div>
+            </div>
+            <div class="card-block-new" id="postcontainer">
+
+            </div>
+            <div class="card-block-new" id="postcontainermsg1" style="text-align:center ">
+            </div>
+            <div>
+                <button type="button" class="form-control showLink" id="showmorepost" startindex="1"> <i class="fa-solid fa-chevron-down"></i> See More</button>
+                <div id="loadMoreLoader" style="display:none; text-align:center; margin:10px;">
+                    <div class="loader" style="margin:auto;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div id="postMessagee" style="display:none; padding:10px; margin-top:10px;"
+     class="alert alert-success">
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="notuse" style="display:none"></div>
+<script src="~/Plugins/JS/index.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/rich_text.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/text_editor.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/SearchFilter.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/CategoryWise.js" type="text/javascript"></script>
+<script src="~/Plugins/Assets/JS/Cookies.js" type="text/javascript"></script>
+<script src="~/Plugins/Assets/JS/bootstrap-tagsinput.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/Notification.js" type="text/javascript"></script>
+
+
+

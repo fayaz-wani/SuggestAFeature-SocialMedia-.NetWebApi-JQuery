@@ -1,0 +1,61 @@
+﻿@{
+    ViewBag.Title = "DashBoard";
+    Layout = "~/Views/Shared/_CommonHeader.cshtml";
+}
+
+<link rel="stylesheet" href="~/Plugins/CSS/summernote-lite.css" />
+<title>EditPost</title>
+<div class="middle-content fixed-middle-content-post">
+    <div class="card-block mar-bottom">
+        <form>
+            <div class="form-row">
+                <div class="readmore">
+                    <div class="form-group col-md-12 col-xs-12">
+
+                        <button class="form-control showLink hidden" id="example-show" onclick="showHide('example');return false;" style="display:none"></button>
+                    </div>
+                    <div id="example" class="moree">
+                        <div class="form-group col-md-12 col-xs-12">
+                            <label class="form-label"> Title* </label>
+                            <input type="text" class="form-control" id="posttitle" placeholder="Title"><span id="updatetitlemsg" class="colorRed"></span>
+                        </div>
+                        <div class=" disk-images form-group col-md-12 col-xs-12">
+                            <label class="form-label">Image Path</label>
+                            <input type="file" id="UpdateImageUpload" onchange="loadFile(event)" /><span id="imagemsg" class="colorRed"></span>
+                        </div>
+                        <div class="form-group col-md-12 col-xs-12">
+                            <label class="form-label"> Description* </label>
+                            <textarea id="PostContentEdit" class="form-control1"></textarea><span id="updatepostcontentmsg" class="colorRed"></span>
+                        </div>
+                        <div class="form-group col-md-12 col-xs-12 newstyle">
+                            <label class="form-label"> Mention Someone </label>
+                            <textarea id="textarea" placeholder="#Mention" class="form-control1"></textarea>
+                            <div id="menu" class="menu" role="listbox"></div>
+                        </div>
+                        <div class="form-group col-md-9 col-xs-9">
+                            <input type="button" class="btn btn-md btn-primary" id="updatepost" value="Update" />
+                            <input type="button" class="btn btn-md btn-danger " id="example-hide" onclick="showHide('example');return false;" value="Cancel" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="tab-content">
+        <div id="home" class="tab-pane fade in active">
+            <div class="card-block-new" id="postcontainer">
+                <div class="card-block-new" id="postcontainer1">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div>
+</div>
+<div id="notusepost" style="display:none"></div>
+
+<script src="~/Plugins/JS/rich_text.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/text_editor.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/CategoryWise.js" type="text/javascript"></script>
+<script src="~/Plugins/JS/EditPost.js" type="text/javascript"></script>
+

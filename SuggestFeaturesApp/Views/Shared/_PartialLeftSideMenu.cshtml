@@ -1,0 +1,329 @@
+﻿
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+    /* =========================
+       BASE
+    ========================== */
+    body {
+        background-color: #ffffff;
+        color: #1f2937;
+    }
+
+    /* =========================
+       LEFT SIDEBAR CONTAINER
+    ========================== */
+    .left.fixed-left {
+        background-color: #ffffff;
+        border-right: 1px solid #e5e7eb;
+        padding: 12px 10px;
+        min-height: auto; /* ✅ FIX */
+    }
+
+    .main-header {
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 12px;
+        padding-left: 6px;
+    }
+
+    /* =========================
+       NAV TABS RESET
+    ========================== */
+    .nav-tabs {
+        border: none;
+    }
+
+        .nav-tabs > li {
+            width: 100%;
+            background: transparent;
+            margin-bottom: 6px;
+        }
+
+            /* =========================
+       NAV LINKS (ICON STYLE)
+    ========================== */
+            .nav-tabs > li > a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 14px;
+                border-radius: 10px;
+                color: #374151;
+                border: none !important;
+                transition: all 0.25s ease;
+                font-size: 14px;
+            }
+
+                /* Hover like image */
+                .nav-tabs > li > a:hover {
+                    background-color: #f3f4f6;
+                    color: #4facfe;
+                    text-decoration: none;
+                }
+
+            /* =========================
+       ACTIVE TAB (SCOPED ONLY)
+    ========================== */
+            .nav-tabs > li.active > a,
+            .nav-tabs > li.active > a:hover,
+            .nav-tabs > li.active > a:focus {
+                background-color: #eaf1ff;
+                color: #4facfe;
+                font-weight: 600;
+                border: none;
+            }
+
+    /* =========================
+       REMOVE GLOBAL ACTIVE DAMAGE
+    ========================== */
+    .active {
+        background: unset;
+        color: inherit;
+        padding: unset;
+    }
+
+    /* =========================
+       TAB CONTENT (KEEP WHITE)
+    ========================== */
+    .tab-content .tab-pane.active {
+        background-color: #ffffff;
+        color: #1f2937;
+    }
+
+    /* =========================
+       CARD IMAGE SAFETY
+    ========================== */
+    .tab-content .card-block-new figure img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .tab-content .card-block-new figure h2 {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    /* =========================
+       OPTIONAL ICON CIRCLE
+       (matches image feel)
+    ========================== */
+    .nav-tabs > li > a::before {
+        content: "•";
+        color: #9ca3af;
+        font-size: 18px;
+        line-height: 0;
+    }
+
+    .nav-tabs > li.active > a::before {
+        color: #4facfe;
+    }
+
+    .nav-tabs > li > a i {
+        width: 20px;
+        font-size: 16px;
+        color: #9ca3af;
+    }
+
+    .nav-tabs > li.active > a i {
+        color: #4facfe;
+    }
+
+    .nav-tabs > li > a span {
+        font-size: 14px;
+    }
+    /* =========================
+   DEFAULT ICON STYLE
+========================= */
+    .nav-tabs > li > a i {
+        width: 20px;
+        font-size: 16px;
+    }
+
+    /* =========================
+   UNIQUE ICON COLORS
+========================= */
+    #home i {
+        color: #4facfe; /* blue */
+    }
+
+    #gaming i {
+        color: #8b5cf6; /* purple */
+    }
+
+    #travel i {
+        color: #22c55e; /* green */
+    }
+
+    #shopping i {
+        color: #f59e0b; /* orange */
+    }
+
+    #stream i {
+        color: #ec4899; /* pink */
+    }
+
+    #finance i {
+        color: #14b8a6; /* teal */
+    }
+
+    #videostream i {
+        color: #ef4444; /* red */
+    }
+
+    #socialmedia i {
+        color: #6366f1; /* indigo */
+    }
+
+    #banking i {
+        color: #0ea5e9; /* sky blue */
+    }
+
+    #other i {
+        color: #6b7280; /* gray */
+    }
+
+    /* =========================
+   ACTIVE STATE (DO NOT KILL COLOR)
+========================= */
+    .nav-tabs > li.active > a i {
+        filter: brightness(1.1);
+    }
+
+    /* =========================
+   MOBILE RESPONSIVE FIX
+========================= */
+@@media (max-width: 768px) {
+
+    /* Sidebar becomes horizontal */
+    .left.fixed-left {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 8px 6px;
+    }
+
+    /* Recent Tag title smaller */
+    .main-header {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    /* Tabs become horizontal scroll */
+    .nav-tabs {
+        display: flex;
+        flex-direction: row !important;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-tabs > li {
+        width: auto;
+        margin-right: 6px;
+    }
+
+    /* Compact tab items */
+    .nav-tabs > li > a {
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    /* Icons smaller on mobile */
+    .nav-tabs > li > a i {
+        font-size: 14px;
+        padding: 6px;
+    }
+}
+
+</style>
+
+
+
+<div class="left fixed-left">
+    <h5 class="main-header"> Categories </h5>
+    <ul class="nav nav-tabs flex-md-column" aria-orientation="vertical" id="ulId" role="tablist">
+
+        <li id="home" class="nav-item active">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="" href="home">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+        </li>
+
+        <li id="gaming" class="nav-item">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="Gaming" href="Gaming">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Gaming</span>
+            </a>
+        </li>
+
+        <li id="travel" class="nav-item">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="Travel" href="travel">
+                <i class="fa-solid fa-plane"></i>
+                <span>Travel</span>
+            </a>
+        </li>
+
+        <li id="shopping" class="nav-item">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="Shopping" href="shopping">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Shopping</span>
+            </a>
+        </li>
+
+        <li id="stream" class="nav-item">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="AudioStreaming" href="autostream">
+                <i class="fa-solid fa-headphones"></i>
+                <span>Audio Streaming</span>
+            </a>
+        </li>
+
+        <li id="finance" class="nav-item">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="Finance" href="finance">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Finance</span>
+            </a>
+        </li>
+
+        <li id="videostream" class="nav-item">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="VideoStreaming" href="videostream">
+                <i class="fa-solid fa-video"></i>
+                <span>Video Streaming</span>
+            </a>
+        </li>
+
+        <li id="socialmedia" class="nav-item">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="SocialMedia" href="socialmedia">
+                <i class="fa-solid fa-hashtag"></i>
+                <span>Social Media</span>
+            </a>
+        </li>
+
+        <li id="banking" class="nav-item">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="Banking" href="banking">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Banking</span>
+            </a>
+        </li>
+
+        <li id="other" class="nav-item hidden">
+            <a class="nav-link categorySearch" data-toggle="tab" data-category="Other" href="other">
+                <i class="fa-solid fa-ellipsis"></i>
+                <span>Other</span>
+            </a>
+        </li>
+
+    </ul>
+</div>
+
+

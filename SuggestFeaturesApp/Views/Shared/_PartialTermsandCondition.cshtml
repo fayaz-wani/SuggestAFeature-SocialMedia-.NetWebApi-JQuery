@@ -1,0 +1,97 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote-lite.css">
+
+    <link rel="stylesheet" href="~/Plugins/Assets/CSS/bootstrap.min.css" />
+
+
+    @*<link rel="stylesheet" href="~/Plugins/Assets/CSS/summernote-lite.css" />*@
+    @*<link rel="stylesheet" href="~/Plugins/Assets/CSS/font-awesome.min.css" />*@
+
+
+    <link rel="stylesheet" href="~/Plugins/Assets/CSS/bootstrap-tagsinput.css" />
+
+
+
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/bootstrap.tagsinput/0.8.0/bootstrap-tagsinput.css" rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote-lite.css" />
+
+
+
+    <link rel="stylesheet" href="~/Plugins/CSS/Modal.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.2/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="~/Plugins/Assets/JS/bootstrap-tagsinput.js" />
+    <link rel="stylesheet" href="~/Plugins/CSS/index.css" />
+</head>
+<body>
+    <nav class="navbar navbar-inverse navbar-fixed-top bg-light" id="navbar_top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="javascript:">Suggest A Feature</a>
+                <ul class="nav navbar-nav dinlineblock">
+                    <li><a href="/Login/Index"><i class="fa fa-home" title="Home"></i> @*<i class="fa fa-plus-square ml-3" title="Add Post"></i>*@</a></li>
+                    @if ((((SuggestAFeaturesApp.Models.UserSession)System.Web.HttpContext.Current.Session["UserSession"])) == null)
+                    {
+                        <li><a href="/Login/Login" class=" logintermandcondition" title="Login">Login</a></li>
+                    }
+                </ul>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav navbar-right">
+
+                    @if ((((SuggestAFeaturesApp.Models.UserSession)System.Web.HttpContext.Current.Session["UserSession"])) != null)
+                    {
+                        <li class="btn-group">
+                            <a class="btn btn-number loginheaderbtn" href="javascript:"><i class="fa fa-user fa-fw"></i>@(((SuggestAFeaturesApp.Models.UserSession)System.Web.HttpContext.Current.Session["UserSession"]).FirstName)</a>
+                            <a class="btn btn-primary dropdown-toggle loginbtn" data-toggle="dropdown" href="javascript:">
+                                <span class="fa fa-caret-down" title=""></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/Home/EditUserProfile?id=@(((SuggestAFeaturesApp.Models.UserSession)System.Web.HttpContext.Current.Session["UserSession"]).UserId)" class="open-button"><i id="popup" class="fa fa-pencil fa-fw"></i>Update Profile</a></li>
+                                <li><a href="/Home/ChangePassword"><i class="fa fa-key"></i>Change Password</a></li>
+                                <li><a href="/Home/DashBoard?id=@(((SuggestAFeaturesApp.Models.UserSession)System.Web.HttpContext.Current.Session["UserSession"]).UserId)"><i class="fa fa-dashboard" style="padding-right:5px"></i>My Posts</a></li>
+                                <li><a href="/Home/LogOut"><i class="fa fa-ban fa-fw"></i>Logout</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+    @RenderBody()
+    @{ Html.RenderPartial("_PartialFooter");}
+</body>
+</html>
+<style>
+    .logintermandcondition {
+        padding: 12px 10px !important;
+        line-height: 16px !important;
+        margin-top: 5px;
+        margin-right: 8px;
+        /* border: 1px solid #ccc; */
+        border-radius: 5px;
+    }
+</style>

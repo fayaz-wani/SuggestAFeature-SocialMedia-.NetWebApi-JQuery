@@ -1,0 +1,312 @@
+﻿
+@{
+
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login </title>
+
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css?v=1.0">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+    <link rel="stylesheet" href="~/Plugins/CSS/Login.css" />
+    <link rel="stylesheet" href="~/Plugins/CSS/Modal.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="~/images/favicon.ico">
+    <style>
+        .colorRed {
+            color: red;
+            font-size: 15px;
+        }
+
+        .modal.modal-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <section class="vh-100 gradient-custom">
+            <div class="container py-5 h-100">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                        <div class="card bg-white " style="border-radius: 1rem;" id="Divlogin">
+                            <div class="card-body p-5 text-left">
+                                <div class="login-logo text-center mb-3">
+                                    <img src="~/images/SuggestAFeatureLogo1.png" alt="SuggestAFeature Logo" class="auth-logo">
+                                </div>
+                                <div class="mb-3 mt-3 pb-3">
+                                    <h2 class="auth-title">Welcome back</h2>
+                                    <p class="auth-subtitle">
+                                        Login to continue to SuggestAFeature
+                                    </p>
+
+                                    <hr />
+                                    <div class="mb-2">
+                                        <div class="input-group">
+                                            <input type="text" id="emailLogin" class="form-control requiredcheck emailcheck" placeholder="Email" style="">
+                                        </div>
+                                        <span id="emailmsg1" class="colorRed"> </span>
+                                    </div>
+                                    <div class="mb-2 position-relative">
+                                        <input type="password" id="pwdLogin" class="form-control requiredcheck emailcheck" placeholder="Password" style="padding-right: 40px;">
+                                        <i class="far fa-eye-slash passwordShowLogin" id="eye" style="position: absolute; top: 50%; right: 12px; transform: translateY(-50%); cursor: pointer;"></i>
+                                        <span id="pwdmsg1" class="colorRed"></span>
+                                    </div>
+
+                          
+                                    <div class="checkbox-container text-left mb-3">
+                                        <input type="checkbox" id="check1">
+                                        <label for="check1">Remember Me</label><span id="checkmsg" class="colorRed"></span>
+                                        <a onclick="$('div#myModalForgotPassword').modal('show'); $('#TextBoxEmailForgotP').val(''); $('#emailmsg2').hide();" href="javascript:" style="float:right;"><label for="forgot-btn" class="forgot-btn text-left">Forgot Password?</label></a>
+
+                                    </div>
+
+                                    <div class="form-group text-center">
+                                        <button type="submit" class="btn btn-primary btn-lg" id="btn1">Login</button>
+                                    </div>
+                                    <div id="error_message1" class="ajax_response" style="text-align:center"></div>
+                                </div>
+                                <div>
+                                    <p class="mb-0 text-center">
+                                        Don't have an account? <a href="" class="text-50 fw-bold" id="show_register">Sign Up</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-white " style="border-radius: 1rem;display:none;" id="DivSignup">
+                            <div class="card-body p-5 padding-device text-left">
+                                <div class="login-logo text-center mb-3">
+                                    <img src="~/images/SuggestAFeatureLogo1.png" alt="SuggestAFeature Logo" class="auth-logo">
+                                </div>
+
+                                <div class="mb-3">
+                                    <h2 class="auth-title">Create your account</h2>
+                                    <p class="auth-subtitle">
+                                        Start collecting and managing feature ideas
+                                    </p>
+
+                                    <hr>
+                                    <div class="form-group">
+                                        <input type="hidden" class="form-control" name="userid" id="userId">
+                                    </div>
+                                    <div class="form-group">
+
+                                        <input type="text" class="form-control" name="first_name" placeholder="First Name *" id="firstName"><span id="firstmsg" class="colorRed"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" name="last_name" placeholder="Last Name" id="lastName">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="email" class="form-control" name="email" placeholder="Email *" id="email"><span id="emailmsg" class="colorRed"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="password" class="form-control" name="password" placeholder="Password *" id="pwd"><span id="pwdmsg" class="colorRed"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="password" class="form-control" name="password" placeholder="Confirm Password *" id="confirmpwd"><span id="confirmpwdmsg" class="colorRed"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="hidden" class="form-control" name="system_date_time" id="systemDateTime">
+                                    </div>
+                                    <div class="form-group text-left">
+                                        <label class="form-check-label"><input type="checkbox" id="termCondition"> I accept the <a href="/Login/TermandCondition" target="_blank">Terms of Use</a> &amp; <a href="/Login/TermandCondition" target="_blank">Privacy Policy</a></label>
+                                        <span id="boxmsg" class="colorRed"></span>
+                                    </div>
+                                    <div class="form-group text-center">
+                                        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">Sign Up</button>
+                                    </div>
+                                    <div id="error_message" class="ajax_response" style="float:left"></div>
+                                    <div id="success_message" class="ajax_response" style="float:left"></div>
+                                </div>
+                                <div>
+                                    <p class="mb-0 text-center">
+                                        Already have an account? <a href="" id="loginhere" onclick="ClearSignUpInputFields();">Login here</a>
+
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="modal fade" id="myModalCommon" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="z-index:10001">
+        <div class="modal-dialog " role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Message</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <span id="myFieldComman" class="colorRed"></span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="myModalCommonSignup" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="z-index:10001">
+        <div class="modal-dialog " role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Message</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <span id="myFieldCommanSignup" class="ColorGreen"></span>
+                </div>
+                <div class="modal-footer">
+                    <a href="" onclick="ClearSignUpInputFields();" class="btn btn-default" id="GoToLoginPage" style="border-color:black;">Yes</a>
+                    <a href="" onclick="ClearSignUpInputFields();" class="btn btn-default" id="NotGoToLoginPage" style="border-color:black;">No</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal modalforgetpasswordfix fade" id="myModalForgotPassword" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Forgot Password</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body pl-4 pr-4 setmodalbody">
+                    Enter the email address<br />
+                    <div class="input-group">
+                        <input type="text" id="TextBoxEmailForgotP" class="form-control requiredcheck emailcheck mb-0" placeholder="Email" style="">
+                    </div>
+                    <span id="emailmsg2" class="colorRed"> </span>
+                </div>
+                <div class="modal-footer">
+                    <a @*onclick="('div#myModalConfirmPassword').modal('show');$('div#myModalForgotPassword').modal('hide'); $('#TextBoxOTP').val(''); $('#TextBoxNewPassword').val(''); $('#TextBoxConfirmPassword').val('');*@ href="javascript:" class="btn btn-default" id="ContinueFP1" style="border-color:black;">Continue</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="myModalConfirmPassword" role="dialog" style="border-radius: 1rem;display:none;">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Confirm Password</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                    @*<button type="button" class="close" data-dismiss="modal"><img src="/assets/images/CommonImage/cross-white.png" alt="icon"></button>*@
+                </div>
+                <div class="modal-body pl-4 pr-4 setmodalbody">
+                    Enter OTP<br />
+                    <div class="input-group">
+                        <input type="text" id="TextBoxOTP" class="form-control requiredcheck emailcheck" placeholder="OTP" style="">
+                    </div>
+                    <span id="otpmsg" class="colorRed"> </span>
+                </div>
+                <div class="modal-body pl-4 pr-4 setmodalbody">
+                    Enter New Password<br />
+                    <div class="input-group">
+                        <input type="password" id="TextBoxNewPassword" class="form-control requiredcheck emailcheck" placeholder="New Password" style="">
+                        <i class="far fa-eye-slash show passwordShow" id="TogglePasswordModal"></i>
+                    </div>
+                    <span id="newpwdmsg" class="colorRed"> </span>
+                </div>
+                <div class="modal-body pl-4 pr-4 setmodalbody">
+                    Enter Confirm Password<br />
+                    <div class="input-group">
+                        <input type="password" id="TextBoxConfirmPassword" class="form-control requiredcheck emailcheck" placeholder="Confirm Password" style="">
+                    </div>
+                    <span id="confirmpwdmsg2" class="colorRed"> </span>
+                </div>
+                <div class="modal-body pl-4 pr-4 setmodalbody">
+                    <div class="input-group">
+                        <input type="hidden" id="TextBoxEmail1" class="form-control requiredcheck emailcheck" placeholder="Email" style="">
+                    </div>
+                    <span id="emailmodalmsg" class="colorRed"> </span>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-default" id="Savebtn" style="border-color:black;">Save</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="~/Plugins/JS/Login.js"></script>
+    <script src="~/Plugins/JS/ForgetPassword.js"></script>
+    <script src="~/Plugins/Assets/JS/Cookies.js" type="text/javascript"></script>
+</body>
+</html>
+<!-- Global Loader -->
+<div id="globalLoader" style="display:none;">
+    <div class="spinner"></div>
+</div>
+
+
+
+<script>
+
+
+    function ClearSignUpInputFields() {
+        $('#firstName').val('');
+        $('#lastName').val('');
+        $('#email').val('');
+        $('#pwd').val('');
+        $('#confirmpwd').val('');
+        $('#termCondition').prop('checked', false);
+        $('#emailmsg').hide();
+        $('#pwdmsg').hide();
+        $('#confirmpwdmsg').hide();
+        $('#firstmsg').hide();
+    }
+
+
+    $(function () {
+
+        if (localStorage.chkbox && localStorage.chkbox != '') {
+            $('#check1').attr('checked', 'checked');
+            $('#emailLogin').val(localStorage.username);
+            $('#pwdLogin').val(localStorage.pass);
+        } else {
+            $('#check1').removeAttr('checked');
+            $('#emailLogin').val('');
+            $('#pwdLogin').val('');
+        }
+
+        $('#check1').click(function () {
+
+            if ($('#check1').is(':checked')) {
+                // save username and password
+                localStorage.username = $('#emailLogin').val();
+                localStorage.pass = $('#pwdLogin').val();
+                localStorage.chkbox = $('#check1').val();
+            } else {
+                localStorage.username = '';
+                localStorage.pass = '';
+                localStorage.chkbox = '';
+            }
+        });
+    });
+
+</script>
+
+
+
